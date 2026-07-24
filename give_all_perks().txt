@@ -1,0 +1,11 @@
+give_all_perks()
+{
+    perks = getarray(maps/mp/zombies/_zm_perks::get_perk_list());
+
+    for(i = 0; i < perks.size; i++)
+    {
+        self thread maps/mp/zombies/_zm_perks::give_perk(perks[i]);
+    }
+
+    self iprintln("All perks given");
+}
